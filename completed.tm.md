@@ -1,5 +1,11 @@
 # Specification Milestones
 
+- [x] (B) +spec @attributes Consider allowing aria-current in the global attribute allowlist id:35abp
+    > **Created:** 2026-11-24
+    > **Context:** Spec §5.1 allows `role`, `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-hidden`, `aria-expanded` and `aria-controls`, on the rationale that they cost a renderer nothing. `aria-current` (values `page`, `step`, `location`, `true`, `false`) meets the same test and is the standard way to tell assistive technology which nav item is the current page. Without it, sites built on WebVeld (siteforge, git2html, engenforge.com) can only mark the current page visually or with visually hidden text.
+    > **Notes:** Normative change, so ask first. If accepted: update the spec, the conformance suite and `webveld-validate`, and add a changelog row (Appendix B).
+    > **Completed:** 2026-11-24 git:231f9a3
+
 - [x] (A) +spec Establish WebVeld normative specification and cardinal rules
     > **Completed:** 2026-09-12
     > **Context:** Formalized `doc/webveld-spec.md` governed by Parity, Implementability, and Reader Privacy/Safety.
