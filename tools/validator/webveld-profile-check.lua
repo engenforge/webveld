@@ -46,7 +46,7 @@ local PROFILE = {
         global   = {
             'lang', 'id', 'class', 'dir', 'title',
             'role', 'aria-label', 'aria-labelledby', 'aria-describedby',
-            'aria-hidden', 'aria-expanded', 'aria-controls',
+            'aria-hidden', 'aria-expanded', 'aria-controls', 'aria-current',
         },
         attr     = {
             meta       = {'charset', 'name', 'property', 'content'},

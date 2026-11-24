@@ -1,6 +1,6 @@
 # WebVeld Specification
 
-**Version:** 0.10.1 · **Status:** Normative · **Date:** 2026-10-31
+**Version:** 0.11.0 · **Status:** Normative · **Date:** 2026-11-24
 
 WebVeld is a family of minimal subsets of HTML5 and CSS for documents that look the same in a purpose-built minimalist browser and in any modern web browser, with no plugins, polyfills, or scripts.
 
@@ -256,7 +256,7 @@ Allowed on any element: `id`, `class`, `lang`, `title`, `dir` (`ltr` or `rtl`), 
 
 `tabindex="0"` adds an element (such as a scrollable container) to the keyboard tab order; `tabindex="-1"` makes it focusable by fragment navigation without adding it to the tab order. Positive values are FORBIDDEN, because custom tab orders harm accessibility.
 
-Also allowed on any element, for accessibility: `role`, `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-hidden`, `aria-expanded`, and `aria-controls`, with their WAI-ARIA meanings. They cost a renderer nothing (they pass straight to the platform accessibility layer) and express what markup alone cannot, such as naming an icon-only link. Authors SHOULD prefer a semantic element to a `role` wherever one exists.
+Also allowed on any element, for accessibility: `role`, `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-hidden`, `aria-expanded`, `aria-controls`, and `aria-current`, with their WAI-ARIA meanings. They cost a renderer nothing (they pass straight to the platform accessibility layer) and express what markup alone cannot, such as naming an icon-only link or marking the current page in a navigation list. Authors SHOULD prefer a semantic element to a `role` wherever one exists.
 
 ### 5.2 Element-specific attributes
 
@@ -827,7 +827,8 @@ This persists across pages, reloads, and restarts with no script, cookie, or ser
 
 | Version | Date | Status | Key Changes |
 | :--- | :--- | :--- | :--- |
-| **0.10.1** | 2026-11-01 | Current | Editorial: fixed section reference and version example |
+| **0.11.0** | 2026-11-24 | Current | Allowed `aria-current` (§5.1) |
+| **0.10.1** | 2026-11-01 | Draft | Editorial: fixed section reference and version example |
 | **0.10.0** | 2026-10-31 | Draft | Viewport declarations may not disable zoom (§5.2) |
 | **0.9.0** | 2026-10-31 | Draft | Refuse cross-origin subresources (§7.2); CSS-wide keywords (§6.2); parity defined |
 | **0.8.3** | 2026-09-13 | Draft | Editorial refinements; §6.3 `:checked`, skip-link (A.5), color schemes (A.7) |
@@ -841,6 +842,10 @@ This persists across pages, reloads, and restarts with no script, cookie, or ser
 | **0.3.0** | 2026-09-08 | Draft | Core baseline: element and property allowlists, parity, semver rules |
 
 ---
+
+### 0.11.0 — 2026-11-24
+
+- §5.1: `aria-current` is allowed on any element, so a document can tell assistive technology which navigation link is the current page. No document stops conforming.
 
 ### 0.10.1 — 2026-11-01
 

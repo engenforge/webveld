@@ -1,7 +1,7 @@
 # WebVeld-Nano Profile
 
-**Version:** 0.8.2 · **Status:** Normative (restriction profile) · **Date:** 2026-10-31  
-**Restricts:** [webveld-spec.md](../webveld-spec.md) >= 0.8.0
+**Version:** 0.9.0 · **Status:** Normative (restriction profile) · **Date:** 2026-11-24  
+**Restricts:** [webveld-spec.md](../webveld-spec.md) >= 0.11.0
 
 WebVeld has three profiles: full [`webveld`](../webveld-spec.md), styled [`webveld-nano`](webveld-nano.md), and semantic [`webveld-pico`](webveld-pico.md).
 
@@ -39,7 +39,7 @@ Sectioning elements are kept: they render like `div` but give screen reader user
 | Scope | Attributes |
 | --- | --- |
 | Global | `lang`, `id`, `class`, `dir`, `title` |
-| Global (ARIA) | `role`, `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-hidden`, `aria-expanded`, `aria-controls` |
+| Global (ARIA) | `role`, `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-hidden`, `aria-expanded`, `aria-controls`, `aria-current` |
 | `meta` | `charset` (only `utf-8`); or `name`/`property` with `content` per §5.2 |
 | `link` | `rel` (only `stylesheet`, `icon`, or `alternate`), `href` (REQUIRED), `type` |
 | `a` | `href` (REQUIRED), `rel`, `hreflang` |

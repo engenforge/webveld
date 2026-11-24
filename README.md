@@ -2,7 +2,7 @@
 
 # WebVeld
 
-**Version:** 0.10.1
+**Version:** 0.11.0
 
 WebVeld is primarily a specification defining a minimal subset of HTML and CSS. It is not a new markup language, protocol, or URL scheme. Every construct in WebVeld is standard HTML5, CSS, and HTTP. A WebVeld document is an ordinary web page that stays inside a small, verifiable boundary.
 
