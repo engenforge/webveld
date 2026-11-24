@@ -89,7 +89,7 @@ The project's design, specification, and empirical research live in [`doc/`](doc
 - **[`doc/research/minimalist-ssg-assessment.md`](doc/research/minimalist-ssg-assessment.md)** — Primary-source audit of six minimalist static site generators and Markdown pipelines.
 - **[`doc/research/webveld-corpus-study.md`](doc/research/webveld-corpus-study.md)** — Empirical feature usage analysis across 103 size-budget sites.
 - **[`doc/research/text-browser-assessment.md`](doc/research/text-browser-assessment.md)** — What Lynx, w3m and Links do with the constructs the profiles argue about, measured rather than assumed.
-- **[`doc/tasks/`](doc/tasks/)** — Task management using Taskmark ([`active.tm.md`](doc/tasks/active.tm.md), [`future.tm.md`](doc/tasks/future.tm.md), [`completed.tm.md`](doc/tasks/completed.tm.md)).
+- **`tasks` branch** — Task management using Taskmark on an orphan branch, mounted at `.tasks/` with `tm init --orphan` (`active.tm.md`, `future.tm.md`, `completed.tm.md`).
 
 ---
 

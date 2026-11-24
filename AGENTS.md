@@ -29,7 +29,7 @@ Guidance for any AI agent working on WebVeld. Read this before changing the spec
 
 When a companion document disagrees with the spec, change the companion document unless the user says otherwise.
 
-When the spec or a profile changes, check everything that describes it, not just the Markdown documents: `README.md`, `doc/*.md`, the man page sources (`doc/man/*.scd`, then `make man`), task tracking in `doc/tasks/`, tool and test READMEs, the explanatory text in `conformance/` and `examples/` pages, and the bash completions. Search with `rg` across the whole repository for the old wording.
+When the spec or a profile changes, check everything that describes it, not just the Markdown documents: `README.md`, `doc/*.md`, the man page sources (`doc/man/*.scd`, then `make man`), task tracking on the orphan `tasks` branch (mounted at `.tasks/`; see `tm`), tool and test READMEs, the explanatory text in `conformance/` and `examples/` pages, and the bash completions. Search with `rg` across the whole repository for the old wording.
 
 Documents in `doc/research/` are dated snapshots: each states the spec version it was measured against. Don't rewrite their measurements to match later decisions; if a claim no longer holds, add a short dated note at the top pointing to the current spec.
 
