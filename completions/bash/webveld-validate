@@ -10,7 +10,7 @@ _webveld_validate() {
             return 0
             ;;
         --*)
-            COMPREPLY=($(compgen -W '--classify --css --format=' -- "$cur"))
+            COMPREPLY=($(compgen -W '--classify --css --format= --version' -- "$cur"))
             [[ ${COMPREPLY[0]} == *= ]] && compopt -o nospace
             return 0
             ;;

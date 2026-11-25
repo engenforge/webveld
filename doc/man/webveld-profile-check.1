@@ -14,6 +14,8 @@ webveld\-profile\-check \- profile conformance checker for webveld\-nano and web
 .SH SYNOPSIS
 .PP
 \fBwebveld\-profile\-check\fR [\fB\-\-profile\fR=\fInano\fR|\fIpico\fR] \fIFILE\fR.\&.\&.\&
+.br
+\fBwebveld\-profile\-check\fR \fB\-\-version\fR
 .PP
 .SH DESCRIPTION
 .PP
@@ -57,6 +59,12 @@ documents and warns if they disagree.\&
 .PP
 .SH OPTIONS
 .PP
+\fB\-\-version\fR
+.RS 4
+Print the version and exit.\& The output is the specification version
+followed by a git descriptor.\&
+.PP
+.RE
 \fB\-\-profile\fR=\fInano\fR|\fIpico\fR
 .RS 4
 The profile to check against.\& The default is \fBnano\fR.\&

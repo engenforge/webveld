@@ -84,9 +84,41 @@ local PROFILE = {
 local name = 'nano'
 local files = {}
 
+-- Version reporting for --version: "<name> <spec version> (<git describe>)".
+-- `make install` bakes the full string into @@VERSION@@; run from a source
+-- checkout, it is derived from the specification and git instead.
+local function version_string(name)
+    local baked = '@@VERSION@@'
+    if not baked:match("^@@") then return name .. " " .. baked end
+    local script_dir = "."
+    if arg and arg[0] then
+        local dir = arg[0]:match("^(.*)[/\\][^/\\]+$")
+        if dir then script_dir = dir end
+    end
+    local repo = script_dir .. "/../.."
+    local ver
+    local f = io.open(repo .. "/doc/webveld-spec.md", "r")
+    if f then
+        for line in f:lines() do
+            ver = line:match("^%*%*Version:%*%* ([0-9][0-9.]*)")
+            if ver then break end
+        end
+        f:close()
+    end
+    local desc
+    local p = io.popen("git -C '" .. repo:gsub("'", "'\\''") .. "' describe --tags --long --always --dirty 2>/dev/null")
+    if p then desc = p:read("*line"); p:close() end
+    if ver and desc and desc ~= "" then return name .. " " .. ver .. " (" .. desc .. ")" end
+    return name .. " " .. (ver or "unknown")
+end
+
 local args = {}
 for i = 1, #arg do
     table.insert(args, arg[i])
+    if arg[i] == "--version" then
+        print(version_string("webveld-profile-check"))
+        os.exit(0)
+    end
 end
 
 for _, a in ipairs(args) do
@@ -106,7 +138,7 @@ for _, a in ipairs(args) do
 end
 
 if #files == 0 then
-    io.stderr:write(string.format("usage: %s [--profile=nano|pico] FILE...\n", arg[0] or "webveld-profile-check"))
+    io.stderr:write(string.format("usage: %s [--profile=nano|pico] FILE... | --version\n", arg[0] or "webveld-profile-check"))
     os.exit(1)
 end
 

@@ -6,7 +6,8 @@ webveld-profile-check - profile conformance checker for webveld-nano and webveld
 
 # SYNOPSIS
 
-*webveld-profile-check* [*--profile*=_nano_|_pico_] _FILE_...
+*webveld-profile-check* [*--profile*=_nano_|_pico_] _FILE_...++
+*webveld-profile-check* *--version*
 
 # DESCRIPTION
 
@@ -40,6 +41,10 @@ On every run, a drift guard compares the checker's lists with the profile
 documents and warns if they disagree.
 
 # OPTIONS
+
+*--version*
+	Print the version and exit. The output is the specification version
+	followed by a git descriptor.
 
 *--profile*=_nano_|_pico_
 	The profile to check against. The default is *nano*.

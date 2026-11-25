@@ -47,6 +47,12 @@ BASHCOMPDIR     ?= $(DATADIR)/bash-completion/completions
 # Release version, read from the specification so it cannot drift
 VERSION         := $(shell sed -n 's/^\*\*Version:\*\* \([0-9][0-9.]*\).*/\1/p' doc/webveld-spec.md)
 
+# What --version reports: the spec version plus a git descriptor (tag, commits
+# past it, short hash), so two installs of the same spec version can be told
+# apart. Falls back to the plain version outside a git checkout.
+GIT_DESCRIBE    := $(shell git describe --tags --long --always --dirty 2>/dev/null)
+FULL_VERSION    := $(if $(GIT_DESCRIBE),$(VERSION) ($(GIT_DESCRIBE)),$(VERSION))
+
 # Release artifacts. <ver> is the tag without its leading "v" when HEAD is
 # tagged, otherwise the spec version and commit. Tarballs are
 # webveld-<ver>.tar.xz (source) and webveld-<ver>-noarch.tar.xz (the installed
@@ -197,10 +203,10 @@ install: install-bin install-data install-man install-doc install-completions
 
 install-bin:
 	$(INSTALL_DIR) $(DESTDIR)$(BINDIR)
-	$(SED) -e 's|@@PKGDATADIR@@|$(PKGDATADIR)|g' tools/validator/webveld-validate.lua > $(DESTDIR)$(BINDIR)/webveld-validate.tmp
+	$(SED) -e 's|@@PKGDATADIR@@|$(PKGDATADIR)|g' -e 's|@@VERSION@@|$(FULL_VERSION)|g' tools/validator/webveld-validate.lua > $(DESTDIR)$(BINDIR)/webveld-validate.tmp
 	$(INSTALL_SCRIPT) $(DESTDIR)$(BINDIR)/webveld-validate.tmp $(DESTDIR)$(BINDIR)/webveld-validate
 	$(RM) $(DESTDIR)$(BINDIR)/webveld-validate.tmp
-	$(SED) -e 's|@@PKGDATADIR@@|$(PKGDATADIR)|g' tools/validator/webveld-profile-check.lua > $(DESTDIR)$(BINDIR)/webveld-profile-check.tmp
+	$(SED) -e 's|@@PKGDATADIR@@|$(PKGDATADIR)|g' -e 's|@@VERSION@@|$(FULL_VERSION)|g' tools/validator/webveld-profile-check.lua > $(DESTDIR)$(BINDIR)/webveld-profile-check.tmp
 	$(INSTALL_SCRIPT) $(DESTDIR)$(BINDIR)/webveld-profile-check.tmp $(DESTDIR)$(BINDIR)/webveld-profile-check
 	$(RM) $(DESTDIR)$(BINDIR)/webveld-profile-check.tmp
 	cd $(DESTDIR)$(BINDIR) && $(LN_S) webveld-validate webveld-validate.lua

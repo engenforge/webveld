@@ -6,7 +6,8 @@ webveld-validate - reference conformance validator for the WebVeld specification
 
 # SYNOPSIS
 
-*webveld-validate* [*--classify*] [*--css*] [*--format*=_text_|_json_] _PATH_...
+*webveld-validate* [*--classify*] [*--css*] [*--format*=_text_|_json_] _PATH_...++
+*webveld-validate* *--version*
 
 # DESCRIPTION
 
@@ -30,6 +31,10 @@ Spec section 2.6 defines conformance as two passes:
 . *Subset conformance* against spec sections 4 to 9, which this tool checks.
 
 # OPTIONS
+
+*--version*
+	Print the version and exit. The output is the specification version
+	followed by a git descriptor, for example *webveld-validate 0.11.0 (v0.11.0-4-g231f9a3)*.
 
 *--classify*
 	Report each document as one of the three states of spec section 2.6:

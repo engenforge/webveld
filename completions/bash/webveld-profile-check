@@ -7,7 +7,7 @@ _webveld_profile_check() {
     case "$cur" in
         --profile=*)
             local p="${cur#--profile=}"
-            COMPREPLY=($(compgen -W 'nano pico' -P '--profile=' -- "$p"))
+            COMPREPLY=($(compgen -W 'nano pico' -P '--profile= --version' -- "$p"))
             return 0
             ;;
         --*)

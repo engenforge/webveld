@@ -410,6 +410,20 @@ do
     end
 end
 
+-- --version: "<tool> <spec version> (<git describe>)", exit 0, before any other argument handling.
+io.write("\nVersion output:\n")
+for _, tool in ipairs({ {"webveld-validate", validator}, {"webveld-profile-check", "tools/validator/webveld-profile-check.lua"} }) do
+    total = total + 1
+    local exit_code, out = run_cmd(string.format("lua %s --version 2>&1", tool[2]))
+    if exit_code == 0 and out:sub(1, #tool[1] + 1) == tool[1] .. " " and out:match("^%S+ %d+%.%d+") then
+        io.write(string.format("  PASS: %s --version prints %s", tool[1], out))
+        passed = passed + 1
+    else
+        io.write(string.format("  FAIL: %s --version (exit %d): %s\n", tool[1], exit_code, out))
+        failed = failed + 1
+    end
+end
+
 io.write("\n" .. string.rep("=", 45) .. "\n")
 io.write(string.format("Results: %d total, %d passed, %d failed\n", total, passed, failed))
 

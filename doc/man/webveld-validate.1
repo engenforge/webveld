@@ -14,6 +14,8 @@ webveld\-validate \- reference conformance validator for the WebVeld specificati
 .SH SYNOPSIS
 .PP
 \fBwebveld\-validate\fR [\fB\-\-classify\fR] [\fB\-\-css\fR] [\fB\-\-format\fR=\fItext\fR|\fIjson\fR] \fIPATH\fR.\&.\&.\&
+.br
+\fBwebveld\-validate\fR \fB\-\-version\fR
 .PP
 .SH DESCRIPTION
 .PP
@@ -42,6 +44,12 @@ Checker (spec section 2.\&3 item 1).\&
 .PP
 .SH OPTIONS
 .PP
+\fB\-\-version\fR
+.RS 4
+Print the version and exit.\& The output is the specification version
+followed by a git descriptor, for example \fBwebveld\-validate 0.\&11.\&0 (v0.\&11.\&0\-4\-g231f9a3)\fR.\&
+.PP
+.RE
 \fB\-\-classify\fR
 .RS 4
 Report each document as one of the three states of spec section 2.\&6:
